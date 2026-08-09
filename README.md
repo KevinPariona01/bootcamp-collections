@@ -1,4 +1,4 @@
-\# Banking Platform - Postman Collections
+\# Platform - Postman Collections
 
 
 
