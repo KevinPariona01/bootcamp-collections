@@ -1,0 +1,4305 @@
+{
+  "info": {
+    "_postman_id": "cd901493-c332-42ee-938e-62bc6983ad81",
+    "name": "SERVICE-BOOTCAMP",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "34508589"
+  },
+  "item": [
+    {
+      "name": "CUSTOM-SERVICE",
+      "item": [
+        {
+          "name": "Listar Clientes",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL_GATEWAY}}/api/v1/customers",
+              "host": [
+                "{{URL_GATEWAY}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "customers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Cliente por ID",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL_GATEWAY}}/api/v1/customers/6a6e9ddb34e833b85afb153b",
+              "host": [
+                "{{URL_GATEWAY}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "customers",
+                "6a6e9ddb34e833b85afb153b"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Cliente por Documento",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL_GATEWAY}}/api/v1/customers/document/12345678",
+              "host": [
+                "{{URL_GATEWAY}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "customers",
+                "document",
+                "12345678"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cliente Personal VIP",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"customerType\": \"PERSONAL\",\r\n  \"customerProfile\": \"VIP\",\r\n  \"names\": \"Pedro Gonzalez\",\r\n  \"documentNumber\": \"87654321\",\r\n  \"email\": \"pedro@test.com\",\r\n  \"phone\": \"999222222\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_GATEWAY}}/api/v1/customers",
+              "host": [
+                "{{URL_GATEWAY}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "customers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar Cliente",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"customerType\": \"PERSONAL\",\r\n  \"customerProfile\": \"VIP\",\r\n  \"names\": \"Pedro Gonzales\",\r\n  \"documentNumber\": \"55443322\",\r\n  \"email\": \"vip2@test.com\",\r\n  \"phone\": \"999222222\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_GATEWAY}}/api/v1/customers/6a6e9ec434e833b85afb153d",
+              "host": [
+                "{{URL_GATEWAY}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "customers",
+                "6a6e9ec434e833b85afb153d"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cliente Personal Standard",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"customerType\": \"PERSONAL\",\r\n  \"customerProfile\": \"STANDARD\",\r\n  \"names\": \"Juan Perez\",\r\n  \"documentNumber\": \"12345678\",\r\n  \"email\": \"juan@test.com\",\r\n  \"phone\": \"999111111\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_GATEWAY}}/api/v1/customers",
+              "host": [
+                "{{URL_GATEWAY}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "customers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cliente Empresarial PYME",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"customerType\": \"BUSINESS\",\r\n  \"customerProfile\": \"PYME\",\r\n  \"names\": \"Empresa ACME SAC\",\r\n  \"documentNumber\": \"20123456789\",\r\n  \"email\": \"acme@test.com\",\r\n  \"phone\": \"999333333\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_GATEWAY}}/api/v1/customers",
+              "host": [
+                "{{URL_GATEWAY}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "customers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar Cliente",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{URL_GATEWAY}}/api/v1/customers/6a6e9ddb34e833b85afb153b",
+              "host": [
+                "{{URL_GATEWAY}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "customers",
+                "6a6e9ddb34e833b85afb153b"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "AUTH-SERVICE",
+      "item": [
+        {
+          "name": "OBTENER TOKEN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "pm.collectionVariables.set(\r",
+                  "    \"access_token\",\r",
+                  "    response.token\r",
+                  ");\r",
+                  "console.log(response.token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"username\": \"admin\",\r\n   \"password\": \"admin123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_SEGURIDAD}}",
+              "host": [
+                "{{URL_SEGURIDAD}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "PRODUCT-SERVICE",
+      "item": [
+        {
+          "name": "PRODUCT-CREATION",
+          "item": [
+            {
+              "name": "Crear Cuenta de Ahorro(Savings Account)",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"documentNumber\": \"12345678\",\r\n  \"productType\": \"SAVINGS_ACCOUNT\",\r\n  \"balance\": 1000,\r\n  \"status\": \"ACTIVE\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Crear Cuenta de Ahorro(Savings Account) OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"documentNumber\": \"12345678\",\r\n  \"productType\": \"SAVINGS_ACCOUNT\",\r\n  \"balance\": 1000,\r\n  \"status\": \"ACTIVE\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "245"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"id\": \"6a6f88c4b4279300cdca3990\",\n    \"customerId\": \"6a6f87cd4c7f5e7515c5d4db\",\n    \"productType\": \"SAVINGS_ACCOUNT\",\n    \"balance\": 0,\n    \"status\": \"ACTIVE\",\n    \"creationDate\": \"2026-08-02T13:13:24.1179411Z\",\n    \"movementDayOfMonth\": null,\n    \"holders\": [],\n    \"authorizedSigners\": []\n}"
+                },
+                {
+                  "name": "Crear Cuenta de Ahorro(Savings Account) ERROR",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"documentNumber\": \"12345678\",\r\n  \"productType\": \"SAVINGS_ACCOUNT\",\r\n  \"balance\": 1000,\r\n  \"status\": \"ACTIVE\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "81"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": \"BUSINESS_RULE_ERROR\",\n    \"message\": \"Customer already has a savings account\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Crear Cuenta Corriente (Current Account)",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"documentNumber\": \"12345678\",\r\n  \"productType\": \"CURRENT_ACCOUNT\",\r\n  \"balance\": 3000\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Crear Cuenta Corriente (Current Account) OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"documentNumber\": \"12345678\",\r\n  \"productType\": \"CURRENT_ACCOUNT\",\r\n  \"balance\": 3000\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "245"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"id\": \"6a6f8988b4279300cdca3991\",\n    \"customerId\": \"6a6f87cd4c7f5e7515c5d4db\",\n    \"productType\": \"CURRENT_ACCOUNT\",\n    \"balance\": 0,\n    \"status\": \"ACTIVE\",\n    \"creationDate\": \"2026-08-02T13:16:40.8555841Z\",\n    \"movementDayOfMonth\": null,\n    \"holders\": [],\n    \"authorizedSigners\": []\n}"
+                },
+                {
+                  "name": "Crear Cuenta Corriente (Current Account) ERROR",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"documentNumber\": \"12345678\",\r\n  \"productType\": \"CURRENT_ACCOUNT\",\r\n  \"balance\": 3000\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "81"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": \"BUSINESS_RULE_ERROR\",\n    \"message\": \"Customer already has a current account\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Crear Crédito Personal (Personal Credit)",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"documentNumber\": \"12345678\",\r\n  \"productType\": \"PERSONAL_CREDIT\",\r\n  \"balance\": 10000\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Crear Crédito Personal (Personal Credit) OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"documentNumber\": \"12345678\",\r\n  \"productType\": \"PERSONAL_CREDIT\",\r\n  \"balance\": 10000\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "245"
+                    }
+                  ],
+                  "cookie": [
+                    {
+                      "expires": "Invalid Date",
+                      "domain": "",
+                      "path": ""
+                    }
+                  ],
+                  "body": "{\n    \"id\": \"6a6f89e5b4279300cdca3992\",\n    \"customerId\": \"6a6f87cd4c7f5e7515c5d4db\",\n    \"productType\": \"PERSONAL_CREDIT\",\n    \"balance\": 0,\n    \"status\": \"ACTIVE\",\n    \"creationDate\": \"2026-08-02T13:18:13.7544268Z\",\n    \"movementDayOfMonth\": null,\n    \"holders\": [],\n    \"authorizedSigners\": []\n}"
+                },
+                {
+                  "name": "Crear Crédito Personal (Personal Credit) ERROR",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"documentNumber\": \"12345678\",\r\n  \"productType\": \"PERSONAL_CREDIT\",\r\n  \"balance\": 10000\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "81"
+                    }
+                  ],
+                  "cookie": [
+                    {
+                      "expires": "Invalid Date",
+                      "domain": "",
+                      "path": ""
+                    }
+                  ],
+                  "body": "{\n    \"code\": \"BUSINESS_RULE_ERROR\",\n    \"message\": \"Customer already has a personal credit\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Cliente Personal intenta crear Business Credit",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"documentNumber\": \"12345678\",\r\n  \"productType\": \"BUSINESS_CREDIT\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Cliente Personal intenta crear Business Credit RULE",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"documentNumber\": \"12345678\",\r\n  \"productType\": \"BUSINESS_CREDIT\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "90"
+                    }
+                  ],
+                  "cookie": [
+                    {
+                      "expires": "Invalid Date",
+                      "domain": "",
+                      "path": ""
+                    }
+                  ],
+                  "body": "{\n    \"code\": \"BUSINESS_RULE_ERROR\",\n    \"message\": \"Personal customers cannot have business credits\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Cliente VIP intenta crear Savings Account sin Credit Card",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"documentNumber\": \"87654321\",\r\n  \"productType\": \"SAVINGS_ACCOUNT\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Cliente VIP intenta crear Savings Account sin Credit Card",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"documentNumber\": \"87654321\",\r\n  \"productType\": \"SAVINGS_ACCOUNT\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "88"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": \"BUSINESS_RULE_ERROR\",\n    \"message\": \"VIP customer requires an existing credit card\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Cliente VIP crea Credit Card",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"documentNumber\": \"87654321\",\r\n  \"productType\": \"CREDIT_CARD\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Cliente VIP crea Credit Card",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"documentNumber\": \"87654321\",\r\n  \"productType\": \"CREDIT_CARD\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "241"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"id\": \"6a6fb146b4279300cdca3995\",\n    \"customerId\": \"6a6e9ddb34e833b85afb153b\",\n    \"productType\": \"CREDIT_CARD\",\n    \"balance\": 0,\n    \"status\": \"ACTIVE\",\n    \"creationDate\": \"2026-08-02T16:06:14.8761683Z\",\n    \"movementDayOfMonth\": null,\n    \"holders\": [],\n    \"authorizedSigners\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Cliente VIP crea Savings Account después de tener Credit Card",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"documentNumber\": \"87654321\",\r\n  \"productType\": \"SAVINGS_ACCOUNT\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Cliente VIP crea Savings Account después de tener Credit Card",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"documentNumber\": \"87654321\",\r\n  \"productType\": \"SAVINGS_ACCOUNT\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "245"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"id\": \"6a6fb3deb4279300cdca3996\",\n    \"customerId\": \"6a6e9ddb34e833b85afb153b\",\n    \"productType\": \"SAVINGS_ACCOUNT\",\n    \"balance\": 0,\n    \"status\": \"ACTIVE\",\n    \"creationDate\": \"2026-08-02T16:17:17.9982087Z\",\n    \"movementDayOfMonth\": null,\n    \"holders\": [],\n    \"authorizedSigners\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Empresa intenta crear Savings Account",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"documentNumber\": \"20123456789\",\r\n  \"productType\": \"SAVINGS_ACCOUNT\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Empresa intenta crear Savings Account",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"documentNumber\": \"20123456789\",\r\n  \"productType\": \"SAVINGS_ACCOUNT\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "90"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": \"BUSINESS_RULE_ERROR\",\n    \"message\": \"Business customers cannot have savings accounts\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Empresa intenta crear Fixed Term Account",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"documentNumber\": \"20123456789\",\r\n  \"productType\": \"FIXED_TERM_ACCOUNT\",\r\n  \"movementDayOfMonth\": 15\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Empresa intenta crear Fixed Term Account",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"documentNumber\": \"20123456789\",\r\n  \"productType\": \"FIXED_TERM_ACCOUNT\",\r\n  \"movementDayOfMonth\": 15\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "93"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": \"BUSINESS_RULE_ERROR\",\n    \"message\": \"Business customers cannot have fixed term accounts\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Empresa intenta crear Personal Credit",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"documentNumber\": \"20123456789\",\r\n  \"productType\": \"PERSONAL_CREDIT\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Empresa intenta crear Personal Credit",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"documentNumber\": \"20123456789\",\r\n  \"productType\": \"PERSONAL_CREDIT\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "90"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": \"BUSINESS_RULE_ERROR\",\n    \"message\": \"Business customers cannot have personal credits\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Cliente PYME intenta crear Current Account sin Credit Card",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"documentNumber\": \"20123456789\",\r\n  \"productType\": \"CURRENT_ACCOUNT\",\r\n  \"holders\": [\r\n    \"Gerente General\"\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Cliente PYME intenta crear Current Account sin Credit Card",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"documentNumber\": \"20123456789\",\r\n  \"productType\": \"CURRENT_ACCOUNT\",\r\n  \"holders\": [\r\n    \"Gerente General\"\r\n  ]\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "89"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": \"BUSINESS_RULE_ERROR\",\n    \"message\": \"PYME customer requires an existing credit card\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Cliente PYME crea Credit Card",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"documentNumber\": \"20123456789\",\r\n  \"productType\": \"CREDIT_CARD\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Cliente PYME crea Credit Card",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"documentNumber\": \"20123456789\",\r\n  \"productType\": \"CREDIT_CARD\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "241"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"id\": \"6a6fb589b4279300cdca3997\",\n    \"customerId\": \"6a6e9ea434e833b85afb153c\",\n    \"productType\": \"CREDIT_CARD\",\n    \"balance\": 0,\n    \"status\": \"ACTIVE\",\n    \"creationDate\": \"2026-08-02T16:24:25.1464668Z\",\n    \"movementDayOfMonth\": null,\n    \"holders\": [],\n    \"authorizedSigners\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Cliente PYME crea Current Account con holders",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"documentNumber\": \"20123456789\",\r\n  \"productType\": \"CURRENT_ACCOUNT\",\r\n  \"holders\": [\r\n    \"Gerente General\",\r\n    \"Contador\"\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Cliente PYME crea Current Account con holders",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"documentNumber\": \"20123456789\",\r\n  \"productType\": \"CURRENT_ACCOUNT\",\r\n  \"holders\": [\r\n    \"Gerente General\",\r\n    \"Contador\"\r\n  ]\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "273"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"id\": \"6a6fb64bb4279300cdca3998\",\n    \"customerId\": \"6a6e9ea434e833b85afb153c\",\n    \"productType\": \"CURRENT_ACCOUNT\",\n    \"balance\": 0,\n    \"status\": \"ACTIVE\",\n    \"creationDate\": \"2026-08-02T16:27:39.1829816Z\",\n    \"movementDayOfMonth\": null,\n    \"holders\": [\n        \"Gerente General\",\n        \"Contador\"\n    ],\n    \"authorizedSigners\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Cliente PYME crea Current Account sin holders",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"documentNumber\": \"20123456789\",\r\n  \"productType\": \"CURRENT_ACCOUNT\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Cliente PYME crea Current Account sin holders",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"documentNumber\": \"20123456789\",\r\n  \"productType\": \"CURRENT_ACCOUNT\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "89"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": \"BUSINESS_RULE_ERROR\",\n    \"message\": \"Business account must have at least one holder\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Crear Fixed Term Account sin movementDayOfMonth",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"documentNumber\": \"12345678\",\r\n  \"productType\": \"FIXED_TERM_ACCOUNT\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Crear Fixed Term Account sin movementDayOfMonth",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"documentNumber\": \"12345678\",\r\n  \"productType\": \"FIXED_TERM_ACCOUNT\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "90"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": \"BUSINESS_RULE_ERROR\",\n    \"message\": \"Movement day is required for fixed term account\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Crear Fixed Term Account correctamente",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"documentNumber\": \"12345678\",\r\n  \"productType\": \"FIXED_TERM_ACCOUNT\",\r\n  \"movementDayOfMonth\": 15\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Crear Fixed Term Account correctamente",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"documentNumber\": \"12345678\",\r\n  \"productType\": \"FIXED_TERM_ACCOUNT\",\r\n  \"movementDayOfMonth\": 15\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "246"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"id\": \"6a6fb694b4279300cdca3999\",\n    \"customerId\": \"6a6f87cd4c7f5e7515c5d4db\",\n    \"productType\": \"FIXED_TERM_ACCOUNT\",\n    \"balance\": 0,\n    \"status\": \"ACTIVE\",\n    \"creationDate\": \"2026-08-02T16:28:52.4176465Z\",\n    \"movementDayOfMonth\": 15,\n    \"holders\": [],\n    \"authorizedSigners\": []\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "TRANSACCTION",
+          "item": [
+            {
+              "name": "Realizar un depósito",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"amount\": 1000\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa2c0b4279300cdca3994/deposit",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "6a6fa2c0b4279300cdca3994",
+                    "deposit"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Realizar un depósito",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"amount\": 1000\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa2c0b4279300cdca3994/deposit",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products",
+                        "6a6fa2c0b4279300cdca3994",
+                        "deposit"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "57"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"productId\": \"6a6fa2c0b4279300cdca3994\",\n    \"balance\": 1000\n}"
+                }
+              ]
+            },
+            {
+              "name": "Retiro exitoso",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"amount\": 200\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa2c0b4279300cdca3994/withdrawal",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "6a6fa2c0b4279300cdca3994",
+                    "withdrawal"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Retiro exitoso",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"amount\": 200\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa2c0b4279300cdca3994/withdrawal",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products",
+                        "6a6fa2c0b4279300cdca3994",
+                        "withdrawal"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "56"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"productId\": \"6a6fa2c0b4279300cdca3994\",\n    \"balance\": 800\n}"
+                }
+              ]
+            },
+            {
+              "name": "Retiro con saldo insuficiente",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"amount\": 20000\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa2c0b4279300cdca3994/withdrawal",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "6a6fa2c0b4279300cdca3994",
+                    "withdrawal"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Retiro con saldo insuficiente",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"amount\": 20000\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa2c0b4279300cdca3994/withdrawal",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products",
+                        "6a6fa2c0b4279300cdca3994",
+                        "withdrawal"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "64"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": \"INSUFFICIENT_BALANCE\",\n    \"message\": \"Insufficient balance\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Consultar saldo",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"amount\": 1000\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa2c0b4279300cdca3994/balance",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "6a6fa2c0b4279300cdca3994",
+                    "balance"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Consultar saldo",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"amount\": 1000\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa2c0b4279300cdca3994/balance",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products",
+                        "6a6fa2c0b4279300cdca3994",
+                        "balance"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "57"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"productId\": \"6a6fa2c0b4279300cdca3994\",\n    \"balance\": 1000\n}"
+                }
+              ]
+            },
+            {
+              "name": "Ver movimientos",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"amount\": 1000\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa2c0b4279300cdca3994/movements",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "6a6fa2c0b4279300cdca3994",
+                    "movements"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Ver movimientos",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"amount\": 1000\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa2c0b4279300cdca3994/movements",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products",
+                        "6a6fa2c0b4279300cdca3994",
+                        "movements"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "transfer-encoding",
+                      "value": "chunked"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[\n    {\n        \"id\": \"6a6fbdc1b4279300cdca399a\",\n        \"productId\": \"6a6fa2c0b4279300cdca3994\",\n        \"movementType\": \"DEPOSIT\",\n        \"amount\": 1000,\n        \"commissionAmount\": 0,\n        \"balanceAfterMovement\": 1000,\n        \"movementDate\": \"2026-08-02T16:59:29.675Z\"\n    },\n    {\n        \"id\": \"6a6fc3a1b4279300cdca399b\",\n        \"productId\": \"6a6fa2c0b4279300cdca3994\",\n        \"movementType\": \"WITHDRAWAL\",\n        \"amount\": 200,\n        \"commissionAmount\": 0,\n        \"balanceAfterMovement\": 800,\n        \"movementDate\": \"2026-08-02T17:24:33.808Z\"\n    }\n]"
+                }
+              ]
+            },
+            {
+              "name": "Consultar últimos 10 movimientos",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"amount\": 1000\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa2c0b4279300cdca3994/last-movements",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "6a6fa2c0b4279300cdca3994",
+                    "last-movements"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Consultar últimos 10 movimientos",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"amount\": 1000\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa2c0b4279300cdca3994/last-movements",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products",
+                        "6a6fa2c0b4279300cdca3994",
+                        "last-movements"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "transfer-encoding",
+                      "value": "chunked"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[\n    {\n        \"id\": \"6a6fc3a1b4279300cdca399b\",\n        \"productId\": \"6a6fa2c0b4279300cdca3994\",\n        \"movementType\": \"WITHDRAWAL\",\n        \"amount\": 200,\n        \"commissionAmount\": 0,\n        \"balanceAfterMovement\": 800,\n        \"movementDate\": \"2026-08-02T17:24:33.808Z\"\n    },\n    {\n        \"id\": \"6a6fbdc1b4279300cdca399a\",\n        \"productId\": \"6a6fa2c0b4279300cdca3994\",\n        \"movementType\": \"DEPOSIT\",\n        \"amount\": 1000,\n        \"commissionAmount\": 0,\n        \"balanceAfterMovement\": 1000,\n        \"movementDate\": \"2026-08-02T16:59:29.675Z\"\n    }\n]"
+                }
+              ]
+            },
+            {
+              "name": "Reporte por rango de fechas",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"amount\": 1000\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa2c0b4279300cdca3994/report?startDate=2026-08-01&endDate=2026-08-31",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "6a6fa2c0b4279300cdca3994",
+                    "report"
+                  ],
+                  "query": [
+                    {
+                      "key": "startDate",
+                      "value": "2026-08-01"
+                    },
+                    {
+                      "key": "endDate",
+                      "value": "2026-08-31"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Reporte por rango de fechas",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"amount\": 1000\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa2c0b4279300cdca3994/report?startDate=2026-08-01&endDate=2026-08-31",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products",
+                        "6a6fa2c0b4279300cdca3994",
+                        "report"
+                      ],
+                      "query": [
+                        {
+                          "key": "startDate",
+                          "value": "2026-08-01"
+                        },
+                        {
+                          "key": "endDate",
+                          "value": "2026-08-31"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "transfer-encoding",
+                      "value": "chunked"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[\n    {\n        \"id\": \"6a6fbdc1b4279300cdca399a\",\n        \"productId\": \"6a6fa2c0b4279300cdca3994\",\n        \"movementType\": \"DEPOSIT\",\n        \"amount\": 1000,\n        \"commissionAmount\": 0,\n        \"balanceAfterMovement\": 1000,\n        \"movementDate\": \"2026-08-02T16:59:29.675Z\"\n    },\n    {\n        \"id\": \"6a6fc3a1b4279300cdca399b\",\n        \"productId\": \"6a6fa2c0b4279300cdca3994\",\n        \"movementType\": \"WITHDRAWAL\",\n        \"amount\": 200,\n        \"commissionAmount\": 0,\n        \"balanceAfterMovement\": 800,\n        \"movementDate\": \"2026-08-02T17:24:33.808Z\"\n    }\n]"
+                }
+              ]
+            },
+            {
+              "name": "Consumo de Tarjeta de Crédito",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"amount\": 50\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa124b4279300cdca3993/consumption",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "6a6fa124b4279300cdca3993",
+                    "consumption"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Consumo de Tarjeta de Crédito",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"amount\": 100\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa124b4279300cdca3993/consumption",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products",
+                        "6a6fa124b4279300cdca3993",
+                        "consumption"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "56"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"productId\": \"6a6fa124b4279300cdca3993\",\n    \"balance\": 100\n}"
+                }
+              ]
+            },
+            {
+              "name": "Pago de Tarjeta de Crédito",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"amount\": 100\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa124b4279300cdca3993/payment",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "6a6fa124b4279300cdca3993",
+                    "payment"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Pago de Tarjeta de Crédito",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"amount\": 100\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa124b4279300cdca3993/payment",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products",
+                        "6a6fa124b4279300cdca3993",
+                        "payment"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "55"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"productId\": \"6a6fa124b4279300cdca3993\",\n    \"balance\": 50\n}"
+                }
+              ]
+            },
+            {
+              "name": "Intentar pagar una Savings Account",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"amount\": 50\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa2c0b4279300cdca3994/payment",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "6a6fa2c0b4279300cdca3994",
+                    "payment"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Intentar pagar una Savings Account",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"amount\": 50\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa2c0b4279300cdca3994/payment",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products",
+                        "6a6fa2c0b4279300cdca3994",
+                        "payment"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "88"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": \"BUSINESS_RULE_ERROR\",\n    \"message\": \"Payments are only allowed for credit products\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Intentar consumo sobre Savings Account",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"amount\": 100\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa2c0b4279300cdca3994/consumption",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "6a6fa2c0b4279300cdca3994",
+                    "consumption"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Intentar consumo sobre Savings Account",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"amount\": 100\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products/6a6fa2c0b4279300cdca3994/consumption",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products",
+                        "6a6fa2c0b4279300cdca3994",
+                        "consumption"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "87"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": \"BUSINESS_RULE_ERROR\",\n    \"message\": \"Consumption is only allowed for credit cards\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Transferencia exitosa",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"sourceProductId\": \"6a6fa2c0b4279300cdca3994\",\r\n  \"destinationProductId\": \"6a6fb3deb4279300cdca3996\",\r\n  \"amount\": 300\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products/transfer",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "transfer"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Transferencia exitosa",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"sourceProductId\": \"6a6fa2c0b4279300cdca3994\",\r\n  \"destinationProductId\": \"6a6fb3deb4279300cdca3996\",\r\n  \"amount\": 300\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products/transfer",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products",
+                        "transfer"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "160"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"sourceProductId\": \"6a6fa2c0b4279300cdca3994\",\n    \"destinationProductId\": \"6a6fb3deb4279300cdca3996\",\n    \"amount\": 300,\n    \"sourceBalance\": 500,\n    \"destinationBalance\": 300\n}"
+                }
+              ]
+            },
+            {
+              "name": "Transferencia a la misma cuenta",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"sourceProductId\": \"6a6fa2c0b4279300cdca3994\",\r\n  \"destinationProductId\": \"6a6fa2c0b4279300cdca3994\",\r\n  \"amount\": 300\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products/transfer",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "transfer"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Transferencia a la misma cuenta",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"sourceProductId\": \"6a6fa2c0b4279300cdca3994\",\r\n  \"destinationProductId\": \"6a6fa2c0b4279300cdca3994\",\r\n  \"amount\": 300\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products/transfer",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products",
+                        "transfer"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "93"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": \"BUSINESS_RULE_ERROR\",\n    \"message\": \"Source and destination accounts cannot be the same\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Transferencia con saldo insuficiente",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"sourceProductId\": \"6a6fa2c0b4279300cdca3994\",\r\n  \"destinationProductId\": \"6a6fa2c0b4279300cdca3994\",\r\n  \"amount\": 99999\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products/transfer",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "transfer"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Transferencia con saldo insuficiente",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"sourceProductId\": \"6a6fa2c0b4279300cdca3994\",\r\n  \"destinationProductId\": \"6a6fa2c0b4279300cdca3994\",\r\n  \"amount\": 99999\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products/transfer",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products",
+                        "transfer"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "93"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": \"BUSINESS_RULE_ERROR\",\n    \"message\": \"Source and destination accounts cannot be the same\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Crear Debit Card",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"customerId\": \"6a6f87cd4c7f5e7515c5d4db\",\r\n  \"primaryAccountId\": \"6a6fa2c0b4279300cdca3994\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/debit-cards",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "debit-cards"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Crear Debit Card",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"customerId\": \"6a6f87cd4c7f5e7515c5d4db\",\r\n  \"primaryAccountId\": \"6a6fa2c0b4279300cdca3994\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/debit-cards",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "debit-cards"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "215"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"id\": \"6a6fd970b4279300cdca39a1\",\n    \"customerId\": \"6a6f87cd4c7f5e7515c5d4db\",\n    \"cardNumber\": \"4269703315741667\",\n    \"primaryAccountId\": \"6a6fa2c0b4279300cdca3994\",\n    \"associatedAccounts\": [\n        \"6a6fa2c0b4279300cdca3994\"\n    ],\n    \"active\": true\n}"
+                }
+              ]
+            },
+            {
+              "name": "Consultar Debit Card",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"customerId\": \"6a6f87cd4c7f5e7515c5d4db\",\r\n  \"primaryAccountId\": \"6a6fa2c0b4279300cdca3994\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/debit-cards/6a6fe4c4b4279300cdca39a4",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "debit-cards",
+                    "6a6fe4c4b4279300cdca39a4"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Consultar Debit Card",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"customerId\": \"6a6f87cd4c7f5e7515c5d4db\",\r\n  \"primaryAccountId\": \"6a6fa2c0b4279300cdca3994\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/debit-cards/6a6fd970b4279300cdca39a1",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "debit-cards",
+                        "6a6fd970b4279300cdca39a1"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "215"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"id\": \"6a6fd970b4279300cdca39a1\",\n    \"customerId\": \"6a6f87cd4c7f5e7515c5d4db\",\n    \"cardNumber\": \"4269703315741667\",\n    \"primaryAccountId\": \"6a6fa2c0b4279300cdca3994\",\n    \"associatedAccounts\": [\n        \"6a6fa2c0b4279300cdca3994\"\n    ],\n    \"active\": true\n}"
+                }
+              ]
+            },
+            {
+              "name": "Crear una segunda cuenta para asociar",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"documentNumber\": \"87654321\",\r\n  \"productType\": \"CURRENT_ACCOUNT\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/products",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Crear una segunda cuenta para asociar",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"documentNumber\": \"87654321\",\r\n  \"productType\": \"CURRENT_ACCOUNT\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/products",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "245"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"id\": \"6a6fde5db4279300cdca39a2\",\n    \"customerId\": \"6a6e9ddb34e833b85afb153b\",\n    \"productType\": \"CURRENT_ACCOUNT\",\n    \"balance\": 0,\n    \"status\": \"ACTIVE\",\n    \"creationDate\": \"2026-08-02T19:18:37.4567294Z\",\n    \"movementDayOfMonth\": null,\n    \"holders\": [],\n    \"authorizedSigners\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Asociar segunda cuenta",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"accountId\": \"6a6fde5db4279300cdca39a2\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/debit-cards/6a6fe4c4b4279300cdca39a4/accounts",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "debit-cards",
+                    "6a6fe4c4b4279300cdca39a4",
+                    "accounts"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Asociar segunda cuenta",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"accountId\": \"6a6fde5db4279300cdca39a2\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/debit-cards/6a6fd970b4279300cdca39a1/accounts",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "debit-cards",
+                        "6a6fd970b4279300cdca39a1",
+                        "accounts"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "242"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"id\": \"6a6fd970b4279300cdca39a1\",\n    \"customerId\": \"6a6f87cd4c7f5e7515c5d4db\",\n    \"cardNumber\": \"4269703315741667\",\n    \"primaryAccountId\": \"6a6fa2c0b4279300cdca3994\",\n    \"associatedAccounts\": [\n        \"6a6fa2c0b4279300cdca3994\",\n        \"6a6fde5db4279300cdca39a2\"\n    ],\n    \"active\": true\n}"
+                }
+              ]
+            },
+            {
+              "name": "Asociar la misma cuenta nuevamente",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"accountId\": \"6a6fde5db4279300cdca39a2\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/debit-cards/6a6fe4c4b4279300cdca39a4/accounts",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "debit-cards",
+                    "6a6fe4c4b4279300cdca39a4",
+                    "accounts"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Asociar la misma cuenta nuevamente",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"accountId\": \"6a6fde5db4279300cdca39a2\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/debit-cards/6a6fe4c4b4279300cdca39a4/accounts",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "debit-cards",
+                        "6a6fe4c4b4279300cdca39a4",
+                        "accounts"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "242"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"id\": \"6a6fe4c4b4279300cdca39a4\",\n    \"customerId\": \"6a6f87cd4c7f5e7515c5d4db\",\n    \"cardNumber\": \"4926146486140221\",\n    \"primaryAccountId\": \"6a6fa2c0b4279300cdca3994\",\n    \"associatedAccounts\": [\n        \"6a6fa2c0b4279300cdca3994\",\n        \"6a6fde5db4279300cdca39a2\"\n    ],\n    \"active\": true\n}"
+                }
+              ]
+            },
+            {
+              "name": "Compra con Debit Card",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"amount\": 100\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/debit-cards/6a6fe4c4b4279300cdca39a4/purchase",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "debit-cards",
+                    "6a6fe4c4b4279300cdca39a4",
+                    "purchase"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Compra con Debit Card",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"amount\": 100\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/debit-cards/6a6fe4c4b4279300cdca39a4/purchase",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "debit-cards",
+                        "6a6fe4c4b4279300cdca39a4",
+                        "purchase"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "56"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"productId\": \"6a6fa2c0b4279300cdca3994\",\n    \"balance\": 300\n}"
+                }
+              ]
+            },
+            {
+              "name": "Compra superior al saldo disponible",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"amount\": 9999\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/debit-cards/6a6fe4c4b4279300cdca39a4/purchase",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "debit-cards",
+                    "6a6fe4c4b4279300cdca39a4",
+                    "purchase"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Compra superior al saldo disponible",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"amount\": 9999\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{URL_GATEWAY}}/api/v1/debit-cards/6a6fe4c4b4279300cdca39a4/purchase",
+                      "host": [
+                        "{{URL_GATEWAY}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "debit-cards",
+                        "6a6fe4c4b4279300cdca39a4",
+                        "purchase"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "64"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"code\": \"INSUFFICIENT_BALANCE\",\n    \"message\": \"Insufficient balance\"\n}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "YANKI-SERVICE",
+      "item": [
+        {
+          "name": "Crear Wallet Destino",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"documentNumber\": \"12345678\",\r\n  \"phoneNumber\": \"999111111\",\r\n  \"imei\": \"IMEI001\",\r\n  \"email\": \"wallet1@test.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_GATEWAY}}/api/v1/wallets",
+              "host": [
+                "{{URL_GATEWAY}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "wallets"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Crear Wallet Destino",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"documentNumber\": \"12345678\",\r\n  \"phoneNumber\": \"999111111\",\r\n  \"imei\": \"IMEI001\",\r\n  \"email\": \"wallet1@test.com\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/wallets",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "wallets"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "209"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": \"6a6feb3703dde58f1ad3a6ed\",\n    \"documentNumber\": \"12345678\",\n    \"phoneNumber\": \"999111111\",\n    \"imei\": \"IMEI001\",\n    \"email\": \"wallet1@test.com\",\n    \"debitCardId\": null,\n    \"active\": true,\n    \"creationDate\": \"2026-08-02T20:13:27.490085Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear Wallet Origen",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"documentNumber\": \"87654321\",\r\n  \"phoneNumber\": \"999222222\",\r\n  \"imei\": \"IMEI002\",\r\n  \"email\": \"wallet2@test.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_GATEWAY}}/api/v1/wallets",
+              "host": [
+                "{{URL_GATEWAY}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "wallets"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Crear Wallet Origen",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"documentNumber\": \"87654321\",\r\n  \"phoneNumber\": \"999222222\",\r\n  \"imei\": \"IMEI002\",\r\n  \"email\": \"wallet2@test.com\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/wallets",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "wallets"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "210"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": \"6a6feb7603dde58f1ad3a6ee\",\n    \"documentNumber\": \"87654321\",\n    \"phoneNumber\": \"999222222\",\n    \"imei\": \"IMEI002\",\n    \"email\": \"wallet2@test.com\",\n    \"debitCardId\": null,\n    \"active\": true,\n    \"creationDate\": \"2026-08-02T20:14:30.8091079Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Consultar Wallet",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_GATEWAY}}/api/v1/wallets/6a6feb7603dde58f1ad3a6ee",
+              "host": [
+                "{{URL_GATEWAY}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "wallets",
+                "6a6feb7603dde58f1ad3a6ee"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Consultar Wallet",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/wallets/6a6feb7603dde58f1ad3a6ee",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "wallets",
+                    "6a6feb7603dde58f1ad3a6ee"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "206"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": \"6a6feb7603dde58f1ad3a6ee\",\n    \"documentNumber\": \"87654321\",\n    \"phoneNumber\": \"999222222\",\n    \"imei\": \"IMEI002\",\n    \"email\": \"wallet2@test.com\",\n    \"debitCardId\": null,\n    \"active\": true,\n    \"creationDate\": \"2026-08-02T20:14:30.809Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Asociar Debit Card a Wallet",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"debitCardId\": \"6a6fe4c4b4279300cdca39a4\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_GATEWAY}}/api/v1/wallets/6a6feb7603dde58f1ad3a6ee/debit-card",
+              "host": [
+                "{{URL_GATEWAY}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "wallets",
+                "6a6feb7603dde58f1ad3a6ee",
+                "debit-card"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Asociar Debit Card a Wallet",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"debitCardId\": \"6a6fe4c4b4279300cdca39a4\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/wallets/6a6feb7603dde58f1ad3a6ee/debit-card",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "wallets",
+                    "6a6feb7603dde58f1ad3a6ee",
+                    "debit-card"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "228"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": \"6a6feb7603dde58f1ad3a6ee\",\n    \"documentNumber\": \"87654321\",\n    \"phoneNumber\": \"999222222\",\n    \"imei\": \"IMEI002\",\n    \"email\": \"wallet2@test.com\",\n    \"debitCardId\": \"6a6fe4c4b4279300cdca39a4\",\n    \"active\": true,\n    \"creationDate\": \"2026-08-02T20:14:30.809Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Transferencia Wallet Exitosa",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"sourcePhoneNumber\": \"999222222\",\r\n  \"destinationPhoneNumber\": \"999111111\",\r\n  \"amount\": 50\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_GATEWAY}}/api/v1/wallets/transfer",
+              "host": [
+                "{{URL_GATEWAY}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "wallets",
+                "transfer"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Transferencia Wallet Exitosa",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"sourcePhoneNumber\": \"999222222\",\r\n  \"destinationPhoneNumber\": \"999111111\",\r\n  \"amount\": 50\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/wallets/transfer",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "wallets",
+                    "transfer"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "247"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"sourcePhoneNumber\": \"999222222\",\n    \"destinationPhoneNumber\": \"999111111\",\n    \"amount\": 50,\n    \"status\": \"SUCCESS\",\n    \"transactionId\": \"f600f8c9-2d33-4fd3-ac86-352a036b114c\",\n    \"walletSource\": \"6a6feb7603dde58f1ad3a6ee\",\n    \"walletDestination\": \"6a6feb3703dde58f1ad3a6ed\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Transferencia a sí mismo",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"sourcePhoneNumber\": \"999222222\",\r\n  \"destinationPhoneNumber\": \"999222222\",\r\n  \"amount\": 50\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_GATEWAY}}/api/v1/wallets/transfer",
+              "host": [
+                "{{URL_GATEWAY}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "wallets",
+                "transfer"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Transferencia a sí mismo",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"sourcePhoneNumber\": \"999222222\",\r\n  \"destinationPhoneNumber\": \"999222222\",\r\n  \"amount\": 50\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/wallets/transfer",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "wallets",
+                    "transfer"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "96"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"code\": \"INVALID_WALLET_TRANSFER\",\n    \"message\": \"Source and destination wallets cannot be the same\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Transferencia desde Wallet sin Debit Card",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"sourcePhoneNumber\": \"999111111\",\r\n  \"destinationPhoneNumber\": \"999222222\",\r\n  \"amount\": 50\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_GATEWAY}}/api/v1/wallets/transfer",
+              "host": [
+                "{{URL_GATEWAY}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "wallets",
+                "transfer"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Transferencia desde Wallet sin Debit Card",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"sourcePhoneNumber\": \"999111111\",\r\n  \"destinationPhoneNumber\": \"999222222\",\r\n  \"amount\": 50\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/wallets/transfer",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "wallets",
+                    "transfer"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "91"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"code\": \"DEBIT_CARD_NOT_ASSOCIATED\",\n    \"message\": \"Source wallet has no debit card associated\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Consultar Historial de Transferencias",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_GATEWAY}}/api/v1/wallets/transfers",
+              "host": [
+                "{{URL_GATEWAY}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "wallets",
+                "transfers"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Consultar Historial de Transferencias",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{URL_GATEWAY}}/api/v1/wallets/transfers",
+                  "host": [
+                    "{{URL_GATEWAY}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "wallets",
+                    "transfers"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"transactionId\": \"f600f8c9-2d33-4fd3-ac86-352a036b114c\",\n        \"sourcePhoneNumber\": \"999222222\",\n        \"destinationPhoneNumber\": \"999111111\",\n        \"amount\": 50,\n        \"transactionDate\": \"2026-08-02T20:22:49.049Z\"\n    }\n]"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "access_token",
+      "value": ""
+    }
+  ]
+}
